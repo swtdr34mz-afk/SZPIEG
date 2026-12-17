@@ -10,8 +10,13 @@
 - Nur ein Host-Parameter: VOLUME (Panel-Knöpfe tun nichts; Rechtsklick auf VOL = MIDI Learn). Keine Presets (ein Sound).
 - Bild: SzpiegShot (siehe README); Bilder in docs/.
 
+## Release
+- v1.0 am 17.12.2026 raus (Windows, Mac inkl. .pkg, Linux). Homepage-Karte + Manual (manuals/szpieg) online, in P0RT4L.
+- Nach Toms Hören: Rauschen ~12 dB leiser, Knistern seltener/leiser.
+- Discord-Post ging vor den Windows-Dateien raus (erster Release ohne Rückfall); Schutz fürs Homepage-Tool vorgeschlagen, wartet auf Toms OK.
+
 ## Offen
-- Toms Urteil zu Look und Klang; Manual-Eintrag (tools/manuals der Homepage), Homepage-Karte, Mac-App-Icon (Kurzform SZPG).
+- Nichts Dringendes. Icon-Farbe #c9a8ff noch nicht in swtd-common tools/icon/colours.txt eingetragen.
 
 ## Nächster Schritt
-Toms Rückmeldung einarbeiten, dann hold entfernen -> Release 1.0.
+Rückmeldungen von Usern abwarten.
