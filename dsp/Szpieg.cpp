@@ -242,7 +242,7 @@ void Engine::process(float *l, float *r, int n)
         buzzPh += 100.0f * isr; buzzPh -= std::floor(buzzPh);
         float buzz = (on && buzzPh < 0.08f) ? 0.5f : 0.0f;
         float floorLevel = on ? 1.0f : 0.35f;
-        float noise = (hissLp * 0.11f + hum * (0.05f + 0.1f * bad) + buzz * 0.012f) * floorLevel;
+        float noise = (hissLp * 0.028f + hum * (0.012f + 0.04f * bad) + buzz * 0.003f) * floorLevel;
 
         /* ---- the cable: crackle and drop-outs ---- */
         if (bad > 0.0f && noiseRng.uni() < bad * 0.0025f) crackle += bad * (0.2f + 0.5f * noiseRng.uni());

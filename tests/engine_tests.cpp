@@ -110,7 +110,7 @@ int main()
         auto half = ready(0.4f), full = ready(1.0f);
         float rh, rf; run(half, 3.0, &rh); run(full, 3.0, &rf);
         CHECK(rh > rf * 1.2f, "half-seated cable: more noise than seated");
-        CHECK(rf > 0.01f, "seated: the noise floor is still there (high)");
+        CHECK(rf > 0.002f, "seated: the noise floor is still there");
     }
     {   /* flat cells: it dies and will not come back until new ones go in */
         auto e = ready();
