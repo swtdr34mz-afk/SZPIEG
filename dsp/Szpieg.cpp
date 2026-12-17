@@ -149,7 +149,7 @@ void Engine::die()
     bootLeft = 0;
     deathCount++;
     for (auto &v : voices) v = Voice();
-    crackle += 0.35f;                 /* the pop of the rails going down */
+    crackle += 0.12f;                 /* the pop of the rails going down */
 }
 
 float Engine::renderVoices()
@@ -214,7 +214,7 @@ void Engine::process(float *l, float *r, int n)
         } else {
             sagNow *= 0.999f;
         }
-        if (bootLeft > 0 && --bootLeft == 0) { on = true; crackle += 0.25f; }
+        if (bootLeft > 0 && --bootLeft == 0) { on = true; crackle += 0.08f; }
 
         float plugged = st.seat > 0.05f ? 1.0f : 0.0f;
         float bad = 1.0f - st.seat;
@@ -245,7 +245,7 @@ void Engine::process(float *l, float *r, int n)
         float noise = (hissLp * 0.028f + hum * (0.012f + 0.04f * bad) + buzz * 0.003f) * floorLevel;
 
         /* ---- the cable: crackle and drop-outs ---- */
-        if (bad > 0.0f && noiseRng.uni() < bad * 0.0025f) crackle += bad * (0.2f + 0.5f * noiseRng.uni());
+        if (bad > 0.0f && noiseRng.uni() < bad * 0.0006f) crackle += bad * (0.05f + 0.12f * noiseRng.uni());
         float crk = crackle * noiseRng.bi();
         crackle *= 0.985f;
         dropGain += (dropTarget - dropGain) * 0.02f;
