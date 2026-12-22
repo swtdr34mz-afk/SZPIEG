@@ -59,7 +59,7 @@ jobs:
               new = cur
           else:
               a, b = ([int(x) for x in cur.split(".")] + [0, 0])[:2]
-              new = f"{a+1}.0" if "[major]" in body else f"{a}.{b+1}"   # two-part numbers only (1.2, 1.3 ...)
+              new = f"{a+1}.0" if "[major]" in body or b + 1 >= 10 else f"{a}.{b+1}"   # two-part numbers only (1.2, 1.3 ...)
           if new in ("0.0", "0.0.0"): new = "1.0" if "[major]" in body else "0.1"   # never release the placeholder
           body = re.sub(r"[ \t]*\[(major|minor)\]", "", body).strip("\n")
           ch.write_text(t[:m.start()] + f"## Unreleased\n\n## {new}\n{body}\n\n" + t[m.end():])
