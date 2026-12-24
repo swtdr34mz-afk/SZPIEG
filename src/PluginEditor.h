@@ -7,6 +7,7 @@
 #pragma once
 #include "PluginProcessor.h"
 #include "SwtdHelp.h"
+#include "../common/SwtdPicture.h"
 
 class SzpiegEditor : public juce::AudioProcessorEditor, private juce::Timer
 {
@@ -63,5 +64,6 @@ private:
     int keyAt(juce::Point<float>) const;
     juce::Rectangle<float> keyRect(int k, bool &black) const;
 
+    swtd::SoftWindow softWindow{*this};          /* Windows: drawn in software (SwtdPicture.h) */
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SzpiegEditor)
 };

@@ -4,6 +4,7 @@
 #include "TipsText.h"
 #include "WindowSize.h"
 #include "BinaryData.h"
+#include "../common/SwtdPicture.h"
 
 using juce::Colour;
 using R = juce::Rectangle<float>;
@@ -200,7 +201,7 @@ void SzpiegEditor::drawDesk(juce::Graphics &g)
     /* the drop shadow, hard-edged */
     g.setColour(Colour(0xff3a2410));
     g.fillRoundedRectangle(body.translated(5, 5), 10.0f);
-    auto tag = juce::ImageCache::getFromMemory(BinaryData::swtdr34mztag_png, BinaryData::swtdr34mztag_pngSize);
+    auto tag = swtd::soft(juce::ImageCache::getFromMemory(BinaryData::swtdr34mztag_png, BinaryData::swtdr34mztag_pngSize));
     g.setOpacity(0.9f);
     g.drawImage(tag, R(608, 229, 60, 7), juce::RectanglePlacement::centred);
     g.setOpacity(1.0f);
